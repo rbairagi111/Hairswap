@@ -1,0 +1,17 @@
+{
+  "name": "hairswap",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Realtime hairstyle try-on Chrome extension powered by Decart Lucy.",
+  "scripts": {
+    "build:sdk": "esbuild node_modules/@decartai/sdk/dist/index.js --bundle --format=iife --global-name=DecartSDK --outfile=vendor/decart-sdk.js --platform=browser --target=es2020",
+    "build": "npm run build:sdk",
+    "verify": "node scripts/verify-pipeline.js"
+  },
+  "dependencies": {
+    "@decartai/sdk": "^0.1.20"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}

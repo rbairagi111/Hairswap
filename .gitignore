@@ -1,0 +1,4 @@
+node_modules/
+background/bootstrap-key.js
+.DS_Store
+*.log

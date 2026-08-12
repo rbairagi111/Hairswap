@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HairSwap Settings</title>
+    <style>
+      :root {
+        color-scheme: light;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        background: #f5f5f5;
+        color: #2f2f2f;
+      }
+      main {
+        max-width: 520px;
+        margin: 0 auto;
+        background: #fff;
+        border-radius: 12px;
+        padding: 24px;
+        box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 20px;
+      }
+      p {
+        margin: 0 0 16px;
+        color: #666;
+        font-size: 14px;
+        line-height: 1.45;
+      }
+      label {
+        display: block;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 8px;
+      }
+      input,
+      textarea {
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid #d6d6d6;
+        border-radius: 10px;
+        padding: 12px 14px;
+        font-size: 14px;
+        font-family: inherit;
+      }
+      textarea {
+        resize: vertical;
+        line-height: 1.45;
+      }
+      .checkbox-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 10px;
+        margin-top: 12px;
+      }
+      .checkbox-row input[type="checkbox"] {
+        width: auto;
+        margin: 3px 0 0;
+      }
+      .checkbox-row label {
+        margin: 0;
+        font-weight: 500;
+        line-height: 1.45;
+      }
+      button {
+        margin-top: 14px;
+        border: 0;
+        border-radius: 10px;
+        background: #2f2f2f;
+        color: #fff;
+        padding: 11px 16px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      #status {
+        margin-top: 12px;
+        min-height: 20px;
+        font-size: 13px;
+        color: #666;
+      }
+      #status.ok {
+        color: #157347;
+      }
+      #status.err {
+        color: #b42318;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>HairSwap Settings</h1>
+      <p>
+        Paste your Decart API key (<code>dct_…</code>). The extension keeps it in
+        local storage and only sends short-lived client tokens to web pages.
+      </p>
+      <label for="apiKey">Decart API key</label>
+      <input id="apiKey" type="password" autocomplete="off" placeholder="dct_…" />
+
+      <label for="hairPrompt" style="margin-top: 20px">Hairstyle prompt (optional)</label>
+      <p style="margin-bottom: 8px">
+        Leave blank to use the built-in prompt. If you customize it, describe only the hairstyle
+        and explicitly say to keep the person's face unchanged. HairSwap never sends a reference
+        image to Lucy — only text — so your face stays yours.
+      </p>
+      <textarea id="hairPrompt" rows="5" placeholder="Leave blank for the default prompt"></textarea>
+      <div class="checkbox-row">
+        <input id="useCustomHairPrompt" type="checkbox" />
+        <label for="useCustomHairPrompt">
+          Use the custom hairstyle prompt above. Leave this off to use HairSwap's latest built-in
+          hairstyle prompt improvements.
+        </label>
+      </div>
+
+      <button id="save" type="button">Save settings</button>
+      <div id="status"></div>
+    </main>
+    <script src="options.js"></script>
+  </body>
+</html>

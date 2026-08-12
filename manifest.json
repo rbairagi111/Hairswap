@@ -1,0 +1,40 @@
+{
+  "manifest_version": 3,
+  "name": "HairSwap",
+  "version": "0.2.5",
+  "description": "Realtime hairstyle try-on with Decart Lucy on a floating webcam widget.",
+  "permissions": ["storage", "activeTab"],
+  "host_permissions": [
+    "<all_urls>",
+    "https://api.decart.ai/*",
+    "https://*.decart.ai/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "options_page": "options/options.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": [
+        "content/extension-bridge.js",
+        "vendor/decart-sdk.js",
+        "content/runtime.js",
+        "content/lucy-client.js",
+        "content/widget.js",
+        "content/content.js"
+      ],
+      "css": ["content/widget.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": ["content/assets/*"],
+      "matches": ["<all_urls>"]
+    }
+  ],
+  "action": {
+    "default_title": "HairSwap"
+  }
+}
